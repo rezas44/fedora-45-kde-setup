@@ -1,14 +1,14 @@
-# 09 Shells
+# 🐚 09 Shells
 
-[Back to README](../README.md) · Previous: [08 SELinux](08-selinux.md) · Next: [10 Python with uv](10-python-uv.md)
+🏠 [README](../README.md) · ⬅️ Previous: [🔒 08 SELinux](08-selinux.md) · Next: [🐍 10 Python with uv](10-python-uv.md) ➡️
 
 Requires a finished [02 Updates and firmware](02-update-firmware.md). The files this chapter copies live in [`dotfiles/`](../dotfiles/).
 
-## What
+## 🎯 What
 
 Make fish your everyday shell in Konsole, give bash a better setup as the fallback, and share one prompt (Starship), one alias file and a small set of modern command-line tools between them.
 
-## Why
+## 💡 Why
 
 - **fish** gives you suggestions from your history as you type, syntax colours and good tab completion with no setup. You use it only inside Konsole: your login shell stays bash, so scripts, `sudo`, TTY logins and anything that reads `$SHELL` behave exactly as before.
 - **bash** stays the fallback (other terminals, TTYs, rescue). A few lines make its history and completion much nicer.
@@ -48,20 +48,20 @@ The files, and where they go:
 
 Fedora's own `~/.bashrc` is not edited: it already loads every file in `~/.bashrc.d/`.
 
-## Steps
+## 🔧 Steps
 
 > [!NOTE]
 > Every step starts with a read-only check and is safe to re-run. If the check shows the step is already done, skip the change.
 
 ### 1. Install the tools
 
-Shows which tools are already installed. On a fresh Fedora KDE most say "is not installed"; `bash-completion` is already there (Fedora loads it for you, so nothing more is needed for it). **[tested]**
+Shows which tools are already installed. On a fresh Fedora KDE most say "is not installed"; `bash-completion` is already there (Fedora loads it for you, so nothing more is needed for it). **[🧪 tested]**
 
 ```console
 $ rpm -q fish eza bat fzf zoxide ripgrep fd-find tldr git-delta fastfetch btop git bash-completion
 ```
 
-Installs them all from Fedora's own repos. `git` is included because Starship, fzf.fish and delta use it and it is not installed by default on Fedora KDE. Re-running only says "already installed". **[docs-verified]**
+Installs them all from Fedora's own repos. `git` is included because Starship, fzf.fish and delta use it and it is not installed by default on Fedora KDE. Re-running only says "already installed". **[📖 docs-verified]**
 
 ```console
 $ sudo dnf install fish eza bat fzf zoxide ripgrep fd-find tldr git-delta fastfetch btop git
@@ -69,7 +69,7 @@ $ sudo dnf install fish eza bat fzf zoxide ripgrep fd-find tldr git-delta fastfe
 
 Some package names differ from the commands: `fd-find` gives `fd`, `ripgrep` gives `rg`, `git-delta` gives `delta`.
 
-Downloads the tldr pages once (they are cached in `~/.cache/tldr` and refreshed weekly when you use `tldr`). Needs the network. **[docs-verified]**
+Downloads the tldr pages once (they are cached in `~/.cache/tldr` and refreshed weekly when you use `tldr`). Needs the network. **[📖 docs-verified]**
 
 ```console
 $ tldr --update
@@ -82,21 +82,21 @@ $ tldr --update
 
 Starship is not in Fedora's repos, so it comes from the COPR `atim/starship` (next in this guide's order after dnf). COPR is a third-party build service: the packages are built by the COPR owner, not by Fedora. It also lags upstream: it ships Starship 1.24.2 (a Fedora 44 build, published for 45) while upstream is at 1.28. Everything in this chapter works with 1.24.
 
-Shows whether Starship is installed and whether the COPR is enabled. No output from both means you need the next commands. **[tested]**
+Shows whether Starship is installed and whether the COPR is enabled. No output from both means you need the next commands. **[🧪 tested]**
 
 ```console
 $ command -v starship
 $ dnf copr list
 ```
 
-Enables the COPR (adds a repo file under `/etc/yum.repos.d/`), then installs Starship. dnf asks you to trust the COPR's signing key on the first install. **[docs-verified]**
+Enables the COPR (adds a repo file under `/etc/yum.repos.d/`), then installs Starship. dnf asks you to trust the COPR's signing key on the first install. **[📖 docs-verified]**
 
 ```console
 $ sudo dnf copr enable atim/starship
 $ sudo dnf install starship
 ```
 
-Prints the installed version. **[docs-verified]**
+Prints the installed version. **[📖 docs-verified]**
 
 ```console
 $ starship --version
@@ -105,7 +105,7 @@ $ starship --version
 <details>
 <summary>Want the latest Starship instead?</summary>
 
-Starship's own install script puts the newest release in `/usr/local/bin`. It is not managed by dnf, so you update it by running the script again. Use it only if you need a feature newer than 1.24, and do not mix it with the COPR package: pick one. **[docs-verified]**
+Starship's own install script puts the newest release in `/usr/local/bin`. It is not managed by dnf, so you update it by running the script again. Use it only if you need a feature newer than 1.24, and do not mix it with the COPR package: pick one. **[📖 docs-verified]**
 
 ```console
 $ curl -sS https://starship.rs/install.sh | sh
@@ -119,14 +119,14 @@ Undo: `sudo rm /usr/local/bin/starship`.
 
 Starship and eza draw small icons (git branch, folders, file types). They need a **Nerd Font** in Konsole, otherwise you see empty boxes. One family is enough. This guide uses **JetBrainsMono Nerd Font**, plus **Symbols Nerd Font**, which fontconfig uses as a fallback for any icon another font lacks.
 
-Lists the Nerd Font families you have and the size of your personal font folder. The author's machine shows 42 families and 5.2 GB. **[tested]**
+Lists the Nerd Font families you have and the size of your personal font folder. The author's machine shows 42 families and 5.2 GB. **[🧪 tested]**
 
 ```console
 $ fc-list : family | grep -i 'nerd font' | cut -d, -f1 | sed -E 's/ Nerd Font( Mono| Propo)?$//' | sort -u
 $ du -sh ~/.local/share/fonts
 ```
 
-Shows whether JetBrainsMono Nerd Font is installed. It is not packaged in Fedora's repos; nerdfonts.com is the upstream release. Expect lines starting with `JetBrainsMono Nerd Font` and `JetBrainsMono Nerd Font Mono`. If there are none, download `JetBrainsMono.zip` and `NerdFontsSymbolsOnly.zip` from https://www.nerdfonts.com/font-downloads and unzip the `.ttf` files into `~/.local/share/fonts/nerd/`, then skip to `fc-cache` below. **[tested]**
+Shows whether JetBrainsMono Nerd Font is installed. It is not packaged in Fedora's repos; nerdfonts.com is the upstream release. Expect lines starting with `JetBrainsMono Nerd Font` and `JetBrainsMono Nerd Font Mono`. If there are none, download `JetBrainsMono.zip` and `NerdFontsSymbolsOnly.zip` from https://www.nerdfonts.com/font-downloads and unzip the `.ttf` files into `~/.local/share/fonts/nerd/`, then skip to `fc-cache` below. **[🧪 tested]**
 
 ```console
 $ fc-list : family | grep '^JetBrainsMono Nerd Font' | sort -u
@@ -137,13 +137,13 @@ $ fc-list : family | grep '^JetBrainsMono Nerd Font' | sort -u
 > [!WARNING]
 > Other apps (Kate, VSCodium, System Settings → Text & Fonts) may be set to a font you are about to move aside. They fall back to a default font; change their setting, or copy that family back the same way.
 
-Checks that no earlier backup is in the way. Expect `No such file or directory`; if the folder exists, you already did this step. **[tested]**
+Checks that no earlier backup is in the way. Expect `No such file or directory`; if the folder exists, you already did this step. **[🧪 tested]**
 
 ```console
 $ ls -d ~/fonts-backup/fonts
 ```
 
-Moves your font folder to `~/fonts-backup/fonts`, makes a fresh one, and copies back JetBrainsMono Nerd Font (normal and Mono, 16 files each) and Symbols Nerd Font (2 files), wherever they are in the old folder. About 84 MB instead of gigabytes. **[docs-verified]**
+Moves your font folder to `~/fonts-backup/fonts`, makes a fresh one, and copies back JetBrainsMono Nerd Font (normal and Mono, 16 files each) and Symbols Nerd Font (2 files), wherever they are in the old folder. About 84 MB instead of gigabytes. **[📖 docs-verified]**
 
 ```console
 $ mkdir -p ~/fonts-backup
@@ -152,7 +152,7 @@ $ mkdir -p ~/.local/share/fonts/nerd
 $ find ~/fonts-backup/fonts \( -name 'JetBrainsMonoNerdFont_*.ttf' -o -name 'JetBrainsMonoNerdFontMono_*.ttf' -o -name 'SymbolsNerdFont*.ttf' \) -exec cp -t ~/.local/share/fonts/nerd/ {} +
 ```
 
-Rebuilds the font cache so apps see the change, then checks the result: expect 34 files and the two JetBrainsMono families. **[docs-verified]**
+Rebuilds the font cache so apps see the change, then checks the result: expect 34 files and the two JetBrainsMono families. **[📖 docs-verified]**
 
 ```console
 $ fc-cache -f
@@ -167,32 +167,32 @@ Log out and back in so every running app picks up the change. When you are happy
 
 ### 4. Copy the dotfiles
 
-Shows what already exists. On a fresh install every line says `No such file or directory`. Anything that exists will be overwritten by the copy below, so back it up first. **[tested]**
+Shows what already exists. On a fresh install every line says `No such file or directory`. Anything that exists will be overwritten by the copy below, so back it up first. **[🧪 tested]**
 
 ```console
 $ ls -ld ~/.inputrc ~/.bashrc.d ~/.config/shell ~/.config/fish ~/.config/starship.toml
 ```
 
-Confirms your `~/.bashrc` loads `~/.bashrc.d/` (Fedora's default does). Expect a line with `for rc in ~/.bashrc.d/*`. **[tested]**
+Confirms your `~/.bashrc` loads `~/.bashrc.d/` (Fedora's default does). Expect a line with `for rc in ~/.bashrc.d/*`. **[🧪 tested]**
 
 ```console
 $ grep -n 'bashrc.d' ~/.bashrc
 ```
 
-Backs up an existing `~/.inputrc` and `~/.config/starship.toml` (does nothing if they don't exist). Keep backups out of `~/.bashrc.d/`: bash loads every file in that folder, whatever its name. **[docs-verified]**
+Backs up an existing `~/.inputrc` and `~/.config/starship.toml` (does nothing if they don't exist). Keep backups out of `~/.bashrc.d/`: bash loads every file in that folder, whatever its name. **[📖 docs-verified]**
 
 ```console
 $ [ -e ~/.inputrc ] && cp ~/.inputrc ~/.inputrc.bak
 $ [ -e ~/.config/starship.toml ] && cp ~/.config/starship.toml ~/.config/starship.toml.bak
 ```
 
-Go to the folder where you cloned or downloaded this repository (change the path to yours). **[docs-verified]**
+Go to the folder where you cloned or downloaded this repository (change the path to yours). **[📖 docs-verified]**
 
 ```console
 $ cd ~/Projects/fedora-45-kde-setup
 ```
 
-Copies each file to its place. `install -Dm644` creates missing folders and makes the copy readable but not executable. Re-running copies the files again, which is also how you update them later. **[docs-verified]**
+Copies each file to its place. `install -Dm644` creates missing folders and makes the copy readable but not executable. Re-running copies the files again, which is also how you update them later. **[📖 docs-verified]**
 
 ```console
 $ install -Dm644 dotfiles/shell/aliases.sh ~/.config/shell/aliases.sh
@@ -225,25 +225,25 @@ Open a new Konsole tab: bash now shows the Starship prompt, and `ll` lists files
 
 Fisher is a small plugin manager for fish. It reads `~/.config/fish/fish_plugins`, which you copied in step 4, and installs: Fisher itself, **autopair.fish** (closes brackets and quotes), **puffer-fish** (`!!` = last command, `!$` = its last argument, `...` → `../..`) and **fzf.fish** (fuzzy search keys, see the cheat sheet).
 
-Starts fish in the current tab. The commands below run inside fish; `exit` returns to bash. **[docs-verified]**
+Starts fish in the current tab. The commands below run inside fish; `exit` returns to bash. **[📖 docs-verified]**
 
 ```console
 $ fish
 ```
 
-Shows whether Fisher is already installed. `fisher list` printing the four plugins means you can skip this step. **[docs-verified]**
+Shows whether Fisher is already installed. `fisher list` printing the four plugins means you can skip this step. **[📖 docs-verified]**
 
 ```fish
 type -q fisher; and fisher list
 ```
 
-Downloads Fisher and installs it. Fisher and these plugins are not packaged in Fedora or COPR. Because `fish_plugins` already exists, the same command installs every plugin listed in it. This is Fisher's official one-liner; it runs code from GitHub, so you can read https://github.com/jorgebucaran/fisher first. **[docs-verified]**
+Downloads Fisher and installs it. Fisher and these plugins are not packaged in Fedora or COPR. Because `fish_plugins` already exists, the same command installs every plugin listed in it. This is Fisher's official one-liner; it runs code from GitHub, so you can read https://github.com/jorgebucaran/fisher first. **[📖 docs-verified]**
 
 ```fish
 curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher install jorgebucaran/fisher
 ```
 
-Lists the installed plugins. Expect the four lines from `fish_plugins`. **[docs-verified]**
+Lists the installed plugins. Expect the four lines from `fish_plugins`. **[📖 docs-verified]**
 
 ```console
 $ fisher list
@@ -256,7 +256,7 @@ Later, `fisher update` updates all plugins and makes the installed set match `fi
 
 ### 6. Konsole: a fish profile and finished-command notifications
 
-A Konsole profile can start any program instead of your login shell. This makes fish the shell for every new Konsole tab, and only there. **[docs-verified]**
+A Konsole profile can start any program instead of your login shell. This makes fish the shell for every new Konsole tab, and only there. **[📖 docs-verified]**
 
 1. In Konsole: **Settings → Manage Profiles… → New…**
 2. **General** page: name it `Fish`. **Command:** `/usr/bin/fish`. Tick **Default profile**.
@@ -265,14 +265,14 @@ A Konsole profile can start any program instead of your login shell. This makes 
 
 If your Konsole has no **Default profile** box, select `Fish` in the profile list and press **Set as Default**.
 
-In the new tab, prints the fish version (proving the tab runs fish) and your login shell, which should still be `/bin/bash`. **[docs-verified]**
+In the new tab, prints the fish version (proving the tab runs fish) and your login shell, which should still be `/bin/bash`. **[📖 docs-verified]**
 
 ```console
 $ echo $FISH_VERSION
 $ getent passwd $USER | cut -d: -f7
 ```
 
-**Notify when a long command finishes.** Konsole watches the command running in a tab and shows a desktop notification when it ends. This replaces fish plugins such as `done`, which cannot see window focus on Plasma Wayland. Start the long command, then in that tab choose **View → Monitor for Process Finishing**. The setting is per tab; you get the notification even while working in another window. **[docs-verified]**
+**Notify when a long command finishes.** Konsole watches the command running in a tab and shows a desktop notification when it ends. This replaces fish plugins such as `done`, which cannot see window focus on Plasma Wayland. Start the long command, then in that tab choose **View → Monitor for Process Finishing**. The setting is per tab; you get the notification even while working in another window. **[📖 docs-verified]**
 
 The notifications are named "Process finished in Monitored Session" and can be changed (sound, popup) under **Settings → Configure Notifications…** in Konsole.
 
@@ -302,20 +302,20 @@ Other terminals, Dolphin's terminal panel and TTYs keep starting bash. To get fi
 
 ### 7. git-delta for diffs
 
-Shows git's current pager settings. No output means nothing is set yet. **[docs-verified]**
+Shows git's current pager settings. No output means nothing is set yet. **[📖 docs-verified]**
 
 ```console
 $ git config --global --get-regexp '^(core\.pager|interactive\.difffilter|delta\.)'
 ```
 
-Makes `git diff`, `git log -p` and `git show` use delta, and colours the diff in `git add -p` too. These write to `~/.gitconfig`; re-running sets the same values again. **[docs-verified]**
+Makes `git diff`, `git log -p` and `git show` use delta, and colours the diff in `git add -p` too. These write to `~/.gitconfig`; re-running sets the same values again. **[📖 docs-verified]**
 
 ```console
 $ git config --global core.pager delta
 $ git config --global interactive.diffFilter 'delta --color-only'
 ```
 
-Optional: `n` and `N` jump between files in a long diff, and line numbers are shown. **[docs-verified]**
+Optional: `n` and `N` jump between files in a long diff, and line numbers are shown. **[📖 docs-verified]**
 
 ```console
 $ git config --global delta.navigate true
@@ -324,11 +324,11 @@ $ git config --global delta.line-numbers true
 
 Run the first command of this step again: it should list the values you set.
 
-## Verify
+## ✅ Verify
 
 Run these from fish or bash; each command line works in both.
 
-Syntax check of the bash files. No output means no errors. **[docs-verified]**
+Syntax check of the bash files. No output means no errors. **[📖 docs-verified]**
 
 ```console
 $ bash -n ~/.bashrc.d/10-settings.sh
@@ -336,7 +336,7 @@ $ bash -n ~/.bashrc.d/90-tools.sh
 $ bash -n ~/.config/shell/aliases.sh
 ```
 
-Syntax check of the fish files, including the shared alias file. No output means no errors. **[docs-verified]**
+Syntax check of the fish files, including the shared alias file. No output means no errors. **[📖 docs-verified]**
 
 ```console
 $ fish -n ~/.config/fish/conf.d/00-env.fish
@@ -345,19 +345,19 @@ $ fish -n ~/.config/fish/conf.d/90-tools.fish
 $ fish -n ~/.config/shell/aliases.sh
 ```
 
-fish can read the shared aliases. Expect `18`. **[docs-verified]**
+fish can read the shared aliases. Expect `18`. **[📖 docs-verified]**
 
 ```console
 $ fish -c 'source ~/.config/shell/aliases.sh; alias | wc -l'
 ```
 
-Starship can parse its config. Expect no `[WARN]` or error lines. **[docs-verified]**
+Starship can parse its config. Expect no `[WARN]` or error lines. **[📖 docs-verified]**
 
 ```console
 $ STARSHIP_CONFIG=~/.config/starship.toml starship print-config >/dev/null
 ```
 
-`ll` resolves to eza, the four plugins are listed, and git prints `delta`. **[docs-verified]**
+`ll` resolves to eza, the four plugins are listed, and git prints `delta`. **[📖 docs-verified]**
 
 ```console
 $ type ll
@@ -365,22 +365,22 @@ $ fish -c 'fisher list'
 $ git config --global core.pager
 ```
 
-**Measure startup time.** Starts each shell as it would open in a new tab and exits at once; look at `real`. Run each a few times: the first run is slower while files are cached. On the author's X1 Carbon Gen 8 (average of 10 runs): stock Fedora bash about 100 ms, bash with these dotfiles about 140 ms, fish with these dotfiles about 35 ms. Expect the same ballpark; single runs vary by tens of milliseconds. If a shell is far slower, comment out lines in its `90-tools` file one at a time to find the cause. **[tested]**
+**Measure startup time.** Starts each shell as it would open in a new tab and exits at once; look at `real`. Run each a few times: the first run is slower while files are cached. On the author's X1 Carbon Gen 8 (average of 10 runs): stock Fedora bash about 100 ms, bash with these dotfiles about 140 ms, fish with these dotfiles about 35 ms. Expect the same ballpark; single runs vary by tens of milliseconds. If a shell is far slower, comment out lines in its `90-tools` file one at a time to find the cause. **[🧪 tested]**
 
 ```console
 $ time bash -i -c exit
 $ time fish -i -c exit
 ```
 
-For an exact comparison, `hyperfine` (in Fedora's repos: `sudo dnf install hyperfine`) runs each one many times. **[docs-verified]**
+For an exact comparison, `hyperfine` (in Fedora's repos: `sudo dnf install hyperfine`) runs each one many times. **[📖 docs-verified]**
 
 ```console
 $ hyperfine --warmup 3 'bash -i -c exit' 'fish -i -c exit'
 ```
 
-## Undo
+## ⏪ Undo
 
-Use only the parts you want to undo. **[docs-verified]**
+Use only the parts you want to undo. **[📖 docs-verified]**
 
 Konsole: **Settings → Manage Profiles…**, select your previous profile, **Set as Default**, then select `Fish` and **Delete Profile**.
 
@@ -414,7 +414,7 @@ Removes the tools. Leave out any package you had before this chapter (`bat` and 
 $ sudo dnf remove fish eza fzf zoxide ripgrep fd-find tldr git-delta fastfetch btop
 ```
 
-## Cheat sheet
+## 📋 Cheat sheet
 
 | Task | fish | bash |
 |---|---|---|
@@ -440,7 +440,7 @@ $ sudo dnf remove fish eza fzf zoxide ripgrep fd-find tldr git-delta fastfetch b
 
 If a `Ctrl+Alt` key does nothing, a Plasma shortcut may have taken it: check **System Settings → Keyboard → Shortcuts**. fzf.fish can move its keys with `fzf_configure_bindings` (see its README).
 
-## Sources
+## 📚 Sources
 
 - fish documentation (interactive use, `alias`, `abbr`, `fish_add_path`): https://fishshell.com/docs/current/
 - Fisher: https://github.com/jorgebucaran/fisher
@@ -455,6 +455,8 @@ If a `Ctrl+Alt` key does nothing, a Plasma shortcut may have taken it: check **S
 - Konsole handbook (profiles, monitoring): https://docs.kde.org/stable_kf6/en/konsole/konsole/
 - Nerd Fonts: https://www.nerdfonts.com/ ; fontconfig (`fc-cache`, `fc-list`): https://www.freedesktop.org/software/fontconfig/fontconfig-user.html
 - hyperfine: https://github.com/sharkdp/hyperfine
+
+🏠 [README](../README.md) · ⬅️ Previous: [🔒 08 SELinux](08-selinux.md) · Next: [🐍 10 Python with uv](10-python-uv.md) ➡️
 
 ---
 

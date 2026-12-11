@@ -1,23 +1,23 @@
-# 00 Preflight
+# 🛫 00 Preflight
 
-[Back to README](../README.md) · Next: [01 dnf configuration](01-dnf-config.md)
+🏠 [README](../README.md) · Next: [⚡ 01 dnf configuration](01-dnf-config.md) ➡️
 
-## What
+## 🎯 What
 
 A read-only checkpoint. You confirm the release, hardware, disk layers and Secure Boot state before changing anything. Every command here only reads information, so every step is safe to re-run and doubles as its own check.
 
-## Why
+## 💡 Why
 
 Later chapters assume Fedora 45 KDE, Btrfs on LUKS2 and Secure Boot actually enforcing. One easy-to-miss firmware state, Setup Mode, silently turns Secure Boot off while the BIOS still says "Enabled". Finding that now is cheaper than debugging it during the driver chapters.
 
-## Steps
+## 🔧 Steps
 
 > [!NOTE]
 > Output below is from the author's machine. Your device names differ. The `luks-<uuid>` name is unique per install, so do not copy ours.
 
 ### 1. Release
 
-Prints the exact Fedora release and edition. **[tested]**
+Prints the exact Fedora release and edition. **[🧪 tested]**
 
 ```console
 $ cat /etc/os-release
@@ -27,7 +27,7 @@ Expect `VERSION_ID=45` and a name containing `KDE Plasma Desktop Edition`.
 
 ### 2. Machine
 
-Shows OS, kernel, laptop model and BIOS version on one screen. **[tested]**
+Shows OS, kernel, laptop model and BIOS version on one screen. **[🧪 tested]**
 
 ```console
 $ hostnamectl
@@ -37,7 +37,7 @@ Expect `Hardware Model: ThinkPad X1 Carbon Gen 8` and `Operating System: Fedora 
 
 ### 3. CPU and RAM
 
-Shows the CPU model and thread count. **[tested]**
+Shows the CPU model and thread count. **[🧪 tested]**
 
 ```console
 $ lscpu | grep -E 'Model name|^CPU\(s\)'
@@ -45,7 +45,7 @@ $ lscpu | grep -E 'Model name|^CPU\(s\)'
 
 Expect `Intel(R) Core(TM) i5-10310U` and `CPU(s): 8`.
 
-Shows installed and free memory. **[tested]**
+Shows installed and free memory. **[🧪 tested]**
 
 ```console
 $ free -h
@@ -55,7 +55,7 @@ Expect a `Mem:` total of about `15Gi` on a 16 GB machine (some memory is reserve
 
 ### 4. Disk layers
 
-Lists disks with filesystem types so you can see the encryption and Btrfs layers. **[tested]**
+Lists disks with filesystem types so you can see the encryption and Btrfs layers. **[🧪 tested]**
 
 ```console
 $ lsblk -f
@@ -74,7 +74,7 @@ zram0   swap
 
 `crypto_LUKS` with version `2` is the LUKS2 container, and `btrfs` sits on top of it. An unencrypted ext4 `/boot` and a vfat `/boot/efi` are normal for Fedora, not errors.
 
-Shows the root filesystem type and mount options. **[tested]**
+Shows the root filesystem type and mount options. **[🧪 tested]**
 
 ```console
 $ findmnt -no FSTYPE,OPTIONS /
@@ -87,13 +87,13 @@ Expect it to start with `btrfs` and include `compress=zstd:1` and `subvol=/root`
 
 Both commands only read. Use your own device from `lsblk` (here `sda3`; NVMe machines use something like `nvme0n1p3`).
 
-Prints the LUKS header; look for `Version: 2`. **[docs-verified]**
+Prints the LUKS header; look for `Version: 2`. **[📖 docs-verified]**
 
 ```console
 $ sudo cryptsetup luksDump /dev/sda3 | head -20
 ```
 
-Lists the Btrfs subvolumes; expect `root` and `home` on a default install. **[docs-verified]**
+Lists the Btrfs subvolumes; expect `root` and `home` on a default install. **[📖 docs-verified]**
 
 ```console
 $ sudo btrfs subvolume list /
@@ -105,7 +105,7 @@ Do not run `btrfs check`, `btrfs balance` or anything that writes to the LUKS he
 
 ### 5. Secure Boot
 
-Says whether Secure Boot is enforcing signature checks right now. **[tested]**
+Says whether Secure Boot is enforcing signature checks right now. **[🧪 tested]**
 
 ```console
 $ mokutil --sb-state
@@ -136,7 +136,7 @@ Platform is in Setup Mode
 5. Boot Fedora and re-run `mokutil --sb-state`.
 
 > [!NOTE]
-> Menu names vary by BIOS version. Look for wording like "Restore Factory Keys". These steps are not verified against a Gen 8 BIOS; they follow the Lenovo and Fedora pages below. **[docs-verified]**
+> Menu names vary by BIOS version. Look for wording like "Restore Factory Keys". These steps are not verified against a Gen 8 BIOS; they follow the Lenovo and Fedora pages below. **[📖 docs-verified]**
 
 > [!NOTE]
 > Restoring factory keys may drop keys you enrolled yourself. MOK entries live separately and usually survive, but you may need to re-enroll them. This only matters if you have signed your own kernel modules.
@@ -144,7 +144,7 @@ Platform is in Setup Mode
 <details>
 <summary>Advanced: read the Setup Mode flag directly</summary>
 
-Reads the firmware's Setup Mode variable without root. The first four numbers are attributes; the last is the value, `0` for normal User Mode and `1` for Setup Mode. **[tested]**
+Reads the firmware's Setup Mode variable without root. The first four numbers are attributes; the last is the value, `0` for normal User Mode and `1` for Setup Mode. **[🧪 tested]**
 
 ```console
 $ od -An -t u1 /sys/firmware/efi/efivars/SetupMode-8be4df61-93ca-11d2-aa0d-00e098032b8c
@@ -156,7 +156,7 @@ Healthy output: `6 0 0 0 0`. The same command on `SecureBoot-8be4df61-93ca-11d2-
 
 ### 6. Your account and shells
 
-Every chapter uses `sudo`, which works only if your user is in the `wheel` group. The installer adds the user you created when "Make this user administrator" was ticked. Shows your groups. Expect `wheel` in the list. Other chapters say so when they need another group (chapter 12 adds `libvirt`). **[tested]**
+Every chapter uses `sudo`, which works only if your user is in the `wheel` group. The installer adds the user you created when "Make this user administrator" was ticked. Shows your groups. Expect `wheel` in the list. Other chapters say so when they need another group (chapter 12 adds `libvirt`). **[🧪 tested]**
 
 ```console
 $ id -nG
@@ -165,7 +165,7 @@ $ id -nG
 <details>
 <summary>`wheel` is missing</summary>
 
-You need the root password for this, because `sudo` won't work yet. Replace `yourname` with your user, then log out and back in. **[docs-verified]**
+You need the root password for this, because `sudo` won't work yet. Replace `yourname` with your user, then log out and back in. **[📖 docs-verified]**
 
 ```console
 $ su -c 'usermod -aG wheel yourname'
@@ -175,13 +175,13 @@ If root has no password (Fedora's default when an admin user exists), boot the i
 
 </details>
 
-Shows which shells are installed. This guide works in **bash** (Fedora's default) and **fish** (from chapter 09), and every command is written to run in both. **[tested]**
+Shows which shells are installed. This guide works in **bash** (Fedora's default) and **fish** (from chapter 09), and every command is written to run in both. **[🧪 tested]**
 
 ```console
 $ cat /etc/shells
 ```
 
-## Verify
+## ✅ Verify
 
 Everything above is the verification. You are ready for chapter 01 when:
 
@@ -191,11 +191,11 @@ Everything above is the verification. You are ready for chapter 01 when:
 - `mokutil --sb-state` prints `SecureBoot enabled` and no "Setup Mode" line.
 - `id -nG` lists `wheel`.
 
-## Undo
+## ⏪ Undo
 
 Nothing to undo; no command here changes the system. If you changed BIOS keys, you can revisit the same BIOS page and change them back.
 
-## Sources
+## 📚 Sources
 
 - mokutil: https://github.com/lcp/mokutil (see `man mokutil`)
 - Fedora UEFI Secure Boot: https://docs.fedoraproject.org/en-US/quick-docs/uefi-secure-boot/
@@ -207,6 +207,8 @@ Nothing to undo; no command here changes the system. If you changed BIOS keys, y
 - Lenovo Secure Boot (pointer only, not fetched during research): https://support.lenovo.com/us/en/solutions/ht500568
 - Setup Mode report with mokutil output: https://github.com/archledger/irlume/pull/1076
 - EFI variable layout (attributes + value): https://docs.nvidia.com/jetson/archives/r39.2.1/DeveloperGuide/SD/Security/SecureBoot/QuickStartThor.html
+
+🏠 [README](../README.md) · Next: [⚡ 01 dnf configuration](01-dnf-config.md) ➡️
 
 ---
 

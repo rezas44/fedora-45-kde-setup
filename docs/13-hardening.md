@@ -1,6 +1,6 @@
-# 13 Hardening
+# 🔐 13 Hardening
 
-[Back to README](../README.md) · Previous: [12 KVM](12-kvm.md)
+🏠 [README](../README.md) · ⬅️ Previous: [💿 12 KVM](12-kvm.md)
 
 > [!NOTE]
 > **Planned: not written yet.**
@@ -9,7 +9,7 @@
 
 **Scope:** Extra system hardening beyond the defaults and the firewall and SELinux chapters, such as service and kernel parameter review.
 
-Back to the [README](../README.md).
+🏠 [README](../README.md) · ⬅️ Previous: [💿 12 KVM](12-kvm.md)
 
 ---
 

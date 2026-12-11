@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Fedora 45 KDE Setup: Beyond Post-Install">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1a33"/>
+      <stop offset="0.55" stop-color="#294172"/>
+      <stop offset="1" stop-color="#1d99f3"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.85" cy="0.1" r="0.6">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="320" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="320" rx="24" fill="url(#dots)"/>
+  <rect width="1280" height="320" rx="24" fill="url(#glow)"/>
+
+  <g font-family="Inter, 'Segoe UI', Ubuntu, Cantarell, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif">
+    <text x="64" y="80" fill="#8fd3ff" font-size="16" font-weight="700" letter-spacing="4">FEDORA 45 · KDE PLASMA · THINKPAD</text>
+    <text x="64" y="150" fill="#ffffff" font-size="60" font-weight="800">Fedora 45 KDE Setup</text>
+    <text x="64" y="200" fill="#a9e1ff" font-size="32" font-weight="600">Beyond Post-Install</text>
+
+    <g font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">
+      <rect x="64" y="234" width="236" height="36" rx="18" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.3"/>
+      <text x="182" y="257">ThinkPad X1 Carbon Gen 8</text>
+      <rect x="312" y="234" width="146" height="36" rx="18" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.3"/>
+      <text x="385" y="257">Btrfs + LUKS2</text>
+      <rect x="470" y="234" width="130" height="36" rx="18" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.3"/>
+      <text x="535" y="257">Secure Boot</text>
+      <rect x="612" y="234" width="126" height="36" rx="18" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.3"/>
+      <text x="675" y="257">bash + fish</text>
+    </g>
+  </g>
+
+  <g transform="translate(812 56)">
+    <rect width="404" height="208" rx="14" fill="#0d1117" fill-opacity="0.88" stroke="#ffffff" stroke-opacity="0.25"/>
+    <rect width="404" height="34" rx="14" fill="#ffffff" fill-opacity="0.08"/>
+    <circle cx="22" cy="17" r="6" fill="#ff5f57"/>
+    <circle cx="42" cy="17" r="6" fill="#febc2e"/>
+    <circle cx="62" cy="17" r="6" fill="#28c840"/>
+    <g font-family="'JetBrains Mono', 'Fira Code', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="16">
+      <text x="22" y="70" fill="#7ee787">$</text><text x="42" y="70"><tspan fill="#e6edf3">sudo dnf upgrade --refresh</tspan></text>
+      <text x="22" y="100" fill="#7ee787">$</text><text x="42" y="100"><tspan fill="#e6edf3">mokutil --sb-state</tspan></text>
+      <text x="22" y="126" fill="#8b949e">SecureBoot enabled</text>
+      <text x="22" y="156" fill="#7ee787">$</text><text x="42" y="156"><tspan fill="#e6edf3">fish</tspan></text>
+      <text x="22" y="186" fill="#79c0ff">❯</text><text x="42" y="186"><tspan fill="#e6edf3">ready to go</tspan><tspan fill="#79c0ff">▍</tspan></text>
+    </g>
+  </g>
+</svg>

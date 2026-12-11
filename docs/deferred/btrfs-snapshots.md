@@ -1,6 +1,6 @@
-# Btrfs snapshots and rollback
+# 📸 Btrfs snapshots and rollback
 
-[Back to README](../../README.md)
+🏠 [README](../../README.md)
 
 > [!NOTE]
 > **Planned: not written yet.**
@@ -9,7 +9,7 @@
 
 **Scope:** Taking snapshots of the root and home subvolumes, and rolling back after a bad update.
 
-Back to the [README](../../README.md).
+🏠 [README](../../README.md)
 
 ---
 

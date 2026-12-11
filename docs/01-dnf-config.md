@@ -1,12 +1,12 @@
-# 01 dnf configuration
+# ⚡ 01 dnf configuration
 
-[Back to README](../README.md) · Previous: [00 Preflight](00-preflight.md) · Next: [02 Updates and firmware](02-update-firmware.md)
+🏠 [README](../README.md) · ⬅️ Previous: [🛫 00 Preflight](00-preflight.md) · Next: [🔄 02 Updates and firmware](02-update-firmware.md) ➡️
 
-## What
+## 🎯 What
 
 Two small changes to dnf5's main config file, `/etc/dnf/dnf.conf`: download more packages at once, and make Enter at the confirmation prompt mean "yes". This chapter runs before your first system update so that update already benefits.
 
-## Why
+## 💡 Why
 
 - `max_parallel_downloads` defaults to 3. Raising it to 10 can speed up updates on a fast connection with many small packages. The gain is modest and not guaranteed. The maximum dnf accepts is 20; 10 stays well under it and is polite to mirrors.
 - `defaultyes=True` makes a bare Enter answer the `Is this ok [y/N]` prompt with yes. You still see every prompt. This is not the same as `-y` / `assumeyes`, which skips prompts entirely, and this guide does not recommend that.
@@ -17,14 +17,14 @@ Settings deliberately **not** in the set:
 - **`deltarpm`** does not exist in dnf5. Delta RPMs were dropped from Fedora in F40 and dnf5 has no support for them. dnf5 still accepts the line (it shows up in `dnf --dump-main-config`), but it does nothing, so there is nothing to configure.
 - **`best=True`** is not set. Fedora's default is `best=False`, so dnf can fall back to an older installable version. With `best=True`, an upgrade fails outright whenever the newest version cannot be installed.
 
-## Steps
+## 🔧 Steps
 
 > [!NOTE]
 > Both setting commands edit `/etc/dnf/dnf.conf` and are safe to re-run: running them again just sets the same value. Do not append lines with `tee -a`; that duplicates them.
 
 ### 1. Check current values first
 
-Shows the effective, merged values. Defaults on a clean system are `3` and `0`. **[tested]**
+Shows the effective, merged values. Defaults on a clean system are `3` and `0`. **[🧪 tested]**
 
 ```console
 $ dnf --dump-main-config | grep -E 'max_parallel_downloads|defaultyes'
@@ -32,13 +32,13 @@ $ dnf --dump-main-config | grep -E 'max_parallel_downloads|defaultyes'
 
 ### 2. Set the options
 
-Sets the number of simultaneous downloads to 10. **[docs-verified]**
+Sets the number of simultaneous downloads to 10. **[📖 docs-verified]**
 
 ```console
 $ sudo dnf config-manager setopt max_parallel_downloads=10
 ```
 
-Makes Enter at the prompt mean yes. **[docs-verified]**
+Makes Enter at the prompt mean yes. **[📖 docs-verified]**
 
 ```console
 $ sudo dnf config-manager setopt defaultyes=True
@@ -88,13 +88,13 @@ fastestmirror=True
 
 ### Already have old settings?
 
-Old blog posts often tell you to add `fastestmirror=True`, `deltarpm=False` or `best=True`. Check whether you have them. **[tested]**
+Old blog posts often tell you to add `fastestmirror=True`, `deltarpm=False` or `best=True`. Check whether you have them. **[🧪 tested]**
 
 ```console
 $ grep -nE '^(fastestmirror|deltarpm|best)' /etc/dnf/dnf.conf
 ```
 
-No output means you are clean. If lines appear and you did not set them on purpose, remove them. Removing a line makes dnf use its default again. **[docs-verified]**
+No output means you are clean. If lines appear and you did not set them on purpose, remove them. Removing a line makes dnf use its default again. **[📖 docs-verified]**
 
 ```console
 $ sudo dnf config-manager unsetopt fastestmirror deltarpm best
@@ -109,9 +109,9 @@ dnf5 reads distro defaults from `/usr/share/dnf5/libdnf.conf.d/`, then drop-ins 
 
 </details>
 
-## Verify
+## ✅ Verify
 
-Same command as the check; expect the new values. **[tested]**
+Same command as the check; expect the new values. **[🧪 tested]**
 
 ```console
 $ dnf --dump-main-config | grep -E 'max_parallel_downloads|defaultyes'
@@ -124,26 +124,28 @@ defaultyes = 1
 max_parallel_downloads = 10
 ```
 
-You can also look at the file itself. **[tested]**
+You can also look at the file itself. **[🧪 tested]**
 
 ```console
 $ grep -E 'parallel|defaultyes' /etc/dnf/dnf.conf
 ```
 
-## Undo
+## ⏪ Undo
 
-Removes both lines so dnf returns to its defaults (3 downloads, Enter means no). **[docs-verified]**
+Removes both lines so dnf returns to its defaults (3 downloads, Enter means no). **[📖 docs-verified]**
 
 ```console
 $ sudo dnf config-manager unsetopt max_parallel_downloads defaultyes
 ```
 
-## Sources
+## 📚 Sources
 
 - dnf5 configuration reference: https://dnf5.readthedocs.io/en/latest/dnf5.conf.5.html (or `man dnf5.conf`)
 - `config-manager` plugin (`setopt`, `unsetopt`): https://dnf5.readthedocs.io/en/latest/dnf5_plugins/config-manager.8.html
 - Changes from dnf4 (deltarpm): https://dnf5.readthedocs.io/en/latest/dnf5_changes_from_dnf4.7.html
 - Fedora dropped delta RPMs: https://fedoraproject.org/wiki/Changes/Drop_Delta_RPMs
+
+🏠 [README](../README.md) · ⬅️ Previous: [🛫 00 Preflight](00-preflight.md) · Next: [🔄 02 Updates and firmware](02-update-firmware.md) ➡️
 
 ---
 
