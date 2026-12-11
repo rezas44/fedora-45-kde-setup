@@ -1,0 +1,160 @@
+# Fedora 45 KDE Setup: Beyond Post-Install
+
+A guide that goes beyond the usual post-install checklist: it takes a fresh Fedora 45 KDE Plasma install on a ThinkPad X1 Carbon Gen 8 to a complete daily driver, from first updates to shells, containers and virtual machines.
+
+Written and tested by [rezas44](https://github.com/rezas44) with [Claude Code](https://claude.com/claude-code) (see [How this guide was made](#how-this-guide-was-made)).
+
+## Table of contents
+
+- [About](#about)
+- [Hardware](#hardware)
+- [Who this is for](#who-this-is-for)
+- [How to use](#how-to-use)
+- [Conventions](#conventions)
+- [Navigation map](#navigation-map)
+- [Related projects](#related-projects)
+- [Deferred](#deferred)
+- [How this guide was made](#how-this-guide-was-made)
+- [License](#license)
+
+## About
+
+This repository is a set of Markdown chapters, read in order, that configure Fedora 45 KDE Plasma Edition after installation: package manager tuning, updates and firmware, repositories, codecs and hardware video, apps, ThinkPad specifics, firewall, SELinux, shells, Python, containers and virtualization.
+
+Goals:
+
+- General and simple setup first, advanced topics later.
+- `dnf` for software wherever possible. When something cannot come from `dnf`, the order is COPR, then Flathub, then upstream, and the chapter says why in one line.
+- Every step is safe to re-run. Each one starts with a "check first" line because your system may not be fresh.
+- Every chapter uses the same layout: What, Why, Steps, Verify, Undo, Sources.
+- There are no install scripts for the guide itself. You copy and paste commands and copy the files in `dotfiles/`.
+- Bash stays your login shell.
+
+## Hardware
+
+The guide is written and tested on this machine. Other hardware will work for most chapters, but the ThinkPad and Intel graphics steps are specific to it.
+
+| Item | Detail |
+| --- | --- |
+| Laptop | ThinkPad X1 Carbon Gen 8 |
+| CPU | Intel Core i5-10310U, 10th generation (Comet Lake) |
+| Graphics | Intel UHD Graphics |
+| RAM | 16 GB |
+| Storage | 512 GB SSD |
+| Disk layout | Fedora default: Btrfs on LUKS2 encryption |
+| Secure Boot | Enabled |
+| OS | Fedora 45 KDE Plasma Edition |
+
+Last verified: 2026-12-11 on Fedora 45, kernel 7.3.8, KDE Plasma 6.8.4.
+
+## Who this is for
+
+Readers from complete beginners to advanced users. Each command gets a one-sentence plain-language explanation. Advanced detail is placed inside collapsible `<details>` blocks, so beginners can skip it.
+
+## How to use
+
+1. Get the files: download the repository as a ZIP from GitHub, or run `git clone https://github.com/rezas44/fedora-45-kde-setup.git`, into `~/Projects/fedora-45-kde-setup`. Chapter 09 copies files from its `dotfiles/` folder.
+2. Start with a fresh (or existing) Fedora 45 KDE install and work through the chapters in order, `00` to `12`.
+3. In each step, run the "check first" line. If it shows the step is already done, skip it.
+4. Run the command, then run the verify command.
+5. If something goes wrong, use the Undo section where one exists.
+
+> [!TIP]
+> Read a chapter fully before running anything from it. Commands that change your system are marked, and you stay in control of when they run.
+
+## Conventions
+
+Command tags:
+
+- **[tested]**: a read-only command that was run on the author's machine.
+- **[docs-verified]**: not run by the author's tooling (it changes the system, needs `sudo`, or depends on an earlier step); checked against the cited documentation. You may confirm it by running it yourself.
+
+Prompts:
+
+- `$` means run as your normal user.
+- Commands that need administrator rights show `sudo` explicitly. The `#` root prompt is never used in this guide.
+
+```console
+$ whoami
+$ sudo dnf upgrade --refresh
+```
+
+Shells:
+
+- Every command after a `$` works in both **bash** (Fedora's default) and **fish** (set up in chapter 09). Paste it into either.
+- When the two shells need different commands, both are shown, labelled.
+- Settings that must survive a new terminal are given for both shells, as one small file each: `~/.bashrc.d/<NN>-<name>.sh` for bash and `~/.config/fish/conf.d/<NN>-<name>.fish` for fish. The guide never edits `~/.bashrc` itself and doesn't use fish's hidden universal variables (`set -U`).
+- `bash tools/check-commands.sh` parses every command in the guide with both shells (nothing is run) and flags settings given for only one shell. Run it after editing a chapter.
+
+Groups:
+
+- `sudo` needs your user in the `wheel` group (chapter 00 checks it). A chapter that needs another group says which one, why, and how to check it (`id -nG`). Groups are only added when needed.
+
+Alerts use GitHub syntax:
+
+> [!NOTE]
+> Extra information worth knowing.
+
+> [!TIP]
+> A shortcut or better way to do it.
+
+> [!WARNING]
+> Something that can cause problems if ignored.
+
+> [!CAUTION]
+> Something that can cause data loss or break your system.
+
+## Navigation map
+
+| Chapter | Topic |
+| --- | --- |
+| [00 Preflight](docs/00-preflight.md) | Secure Boot check (`mokutil`), system info |
+| [01 dnf configuration](docs/01-dnf-config.md) | dnf5 tuning before the first update |
+| [02 Updates and firmware](docs/02-update-firmware.md) | Full upgrade, `fwupd`, reboot |
+| [03 Repositories](docs/03-repositories.md) | RPM Fusion free/nonfree, Flathub, openh264 |
+| [04 Codecs and hardware video](docs/04-codecs-hw-video.md) | ffmpeg swap, multimedia groups, `intel-media-driver`, `vainfo` |
+| [05 Apps](docs/05-apps.md) | VLC, removing LibreOffice apps, KDE Connect check |
+| [06 ThinkPad hardware](docs/06-thinkpad.md) | Fingerprint, charge limits, TrackPoint, optional `thinkfan` |
+| [07 Firewall](docs/07-firewalld.md) | Tighter zone, KDE Connect only |
+| [08 SELinux](docs/08-selinux.md) | Survival guide |
+| [09 Shells](docs/09-shells.md) | fish (daily), bash (fallback), Starship, shared tools |
+| [10 Python with uv](docs/10-python-uv.md) | `uv` workflow, system Python left alone |
+| [11 Containers](docs/11-containers.md) | podman, podman-compose, Podman Desktop, Quadlet |
+| [12 KVM](docs/12-kvm.md) | `@virtualization`, virt-manager |
+| [13 Hardening](docs/13-hardening.md) | Deferred placeholder |
+
+Shell configuration files used by [chapter 09](docs/09-shells.md) live in [`dotfiles/`](dotfiles/).
+
+## Related projects
+
+Both are separate, planned projects.
+
+- **Distrobox personal container**: a personal development container with install scripts and a GUI later.
+- **Dolby Atmos on Linux**: it will ship instructions and scripts only, and never any Windows driver files.
+
+## Deferred
+
+These topics are out of scope for now and have placeholder pages:
+
+- [Btrfs snapshots and rollback](docs/deferred/btrfs-snapshots.md)
+- [Hardening](docs/13-hardening.md)
+
+Deliberately not used: TLP and auto-cpufreq (Fedora's tuned-ppd is enough, see [06](docs/06-thinkpad.md)), and zsh, Oh My Zsh, Oh My Fish, Powerlevel10k and ble.sh ([09](docs/09-shells.md) uses fish + Starship).
+
+## How this guide was made
+
+This guide was researched, written and reviewed with [Claude Code](https://claude.com/claude-code), Anthropic's AI coding assistant, working with the author:
+
+- **Claude Code** researched each topic against Fedora's documentation, upstream projects and the man pages on the author's machine; wrote the chapters, the `dotfiles/` and `tools/check-commands.sh`; and reviewed every chapter with separate reviewer agents before it was accepted.
+- **The author** set the scope and every design decision, reviewed and approved each chapter, and ran every system-changing command on the hardware listed above. Commands marked **[tested]** were run on that machine; **[docs-verified]** ones were checked against the cited sources.
+
+AI-assisted writing can still be wrong. If a step fails or a source has changed, please [open an issue](https://github.com/rezas44/fedora-45-kde-setup/issues).
+
+## License
+
+This repository uses two licenses:
+
+- **Documentation** (`README.md` and everything in `docs/`) is licensed under [CC BY-SA 4.0](docs/LICENSE). You may share and adapt it with attribution, under the same license.
+- **Code** (`dotfiles/` and any other code) is licensed under the [MIT License](LICENSE).
+
+Copyright (c) 2026 rezas44

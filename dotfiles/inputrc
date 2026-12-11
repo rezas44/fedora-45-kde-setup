@@ -1,0 +1,17 @@
+$include /etc/inputrc
+# Part of https://github.com/rezas44/fedora-45-kde-setup (MIT License) · written with Claude Code
+# ~/.inputrc: line editing for bash (readline).
+# The line above keeps Fedora's defaults; without it they are lost.
+
+# Tab completion
+set completion-ignore-case on
+set show-all-if-ambiguous on
+set colored-stats on
+set colored-completion-prefix on
+# mark-symlinked-directories is already on in /etc/inputrc
+
+# Up/Down search history for lines starting with what you already typed
+"\e[A": history-search-backward
+"\e[B": history-search-forward
+"\eOA": history-search-backward
+"\eOB": history-search-forward

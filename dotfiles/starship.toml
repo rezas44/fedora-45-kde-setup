@@ -1,0 +1,50 @@
+# ~/.config/starship.toml
+# Part of https://github.com/rezas44/fedora-45-kde-setup (MIT License) · written with Claude Code
+# One prompt for fish and bash. Needs a Nerd Font in Konsole (chapter 09, step 3).
+# Options: https://starship.rs/config/    Check this file: starship print-config
+#
+# Layout, on one line:   ~/p/myapp  main [!?]  .venv took 4s ✘ 1 ❯
+# Modules not listed in "format" are never shown, which also keeps the prompt fast.
+# The duration sits on the left: a right-aligned prompt (right_format) needs ble.sh in bash.
+
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true   # blank line between commands
+
+format = """\
+$directory\
+$git_branch\
+$git_status\
+$python\
+$container\
+$jobs\
+$cmd_duration\
+$status\
+$character"""
+
+[directory]
+truncation_length = 3        # show the last 3 folders (repo root inside git)
+truncation_symbol = '…/'
+read_only = ' 󰌾'
+
+[git_branch]
+symbol = ' '
+format = '[$symbol$branch]($style) '
+
+[git_status]                 # default symbols: ! changed, ? untracked, + staged
+ahead = '⇡${count}'
+behind = '⇣${count}'
+diverged = '⇕⇡${ahead_count}⇣${behind_count}'
+
+[python]                     # only the active virtual environment, no version
+format = '[( $virtualenv )]($style)'
+
+[cmd_duration]
+min_time = 2_000             # milliseconds
+
+[status]                     # exit code of a failed command (off by default)
+disabled = false
+symbol = '✘ '
+
+# container (toolbox/podman: ⬢), jobs (background jobs: ✦) and
+# character (❯ green, red after an error) use their defaults.
