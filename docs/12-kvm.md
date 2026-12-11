@@ -2,7 +2,7 @@
 
 🏠 [README](../README.md) · ⬅️ Previous: [🦭 11 Containers](11-containers.md) · Next: [🔐 13 Hardening](13-hardening.md) ➡️
 
-Requires a finished [07 Firewall](07-firewalld.md) (the default zone is `public`). Install steps use `sudo`; everything else runs as your normal user.
+Requires a finished [07 Firewall](07-firewalld.md) (the default zone is `public`). Install steps and the image-folder checks in step 6 use `sudo`; everything else runs as your normal user.
 
 ## 🎯 What
 
@@ -152,18 +152,18 @@ $ virsh -c qemu:///system net-autostart default
 
 ### 6. Btrfs: turn off copy-on-write for VM images
 
-Your root is Btrfs, which copies data on every write. A VM disk rewrites small pieces constantly, so the image file ends up in thousands of fragments and slows down. The fix is the No_COW attribute (`C`) on the images folder. It only affects files created **after** it is set, so do it now while the folder is empty. libvirt creates the folder (package `libvirt-daemon-common`) but does not set this attribute itself. Check first (`C` in the output means done). **[📖 docs-verified]**
+Your root is Btrfs, which copies data on every write. A VM disk rewrites small pieces constantly, so the image file ends up in thousands of fragments and slows down. The fix is the No_COW attribute (`C`) on the images folder. It only affects files created **after** it is set, so do it now while the folder is empty. libvirt creates the folder (package `libvirt-daemon-common`) but does not set this attribute itself. Only root can read this folder, so the checks need `sudo` too. Check first (`C` in the output means done). **[📖 docs-verified]**
 
 ```console
-$ ls -A /var/lib/libvirt/images
-$ lsattr -d /var/lib/libvirt/images
+$ sudo ls -A /var/lib/libvirt/images
+$ sudo lsattr -d /var/lib/libvirt/images
 ```
 
-If `ls -A` prints nothing, set the attribute and check it. **[📖 docs-verified]**
+If `sudo ls -A` prints nothing, set the attribute and check it. **[📖 docs-verified]**
 
 ```console
 $ sudo chattr +C /var/lib/libvirt/images
-$ lsattr -d /var/lib/libvirt/images
+$ sudo lsattr -d /var/lib/libvirt/images
 ```
 
 Trade-off: No_COW files are not compressed or checksummed, and Btrfs snapshots of them lose some efficiency. For light, occasional VM use you can skip this step.
@@ -198,7 +198,7 @@ $ lsmod | grep kvm
 $ id -nG | grep libvirt
 $ virsh -c qemu:///system net-list --all
 $ virt-host-validate qemu
-$ lsattr -d /var/lib/libvirt/images
+$ sudo lsattr -d /var/lib/libvirt/images
 ```
 
 The first three are **[🧪 tested]** (the group check after step 4). Expect a number above 0, the `kvm` modules, `libvirt` in your groups, `default` active, the PASS lines (WARN for IOMMU is fine) and `C` in the attributes. The last three are **[📖 docs-verified]**.
