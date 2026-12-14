@@ -1,6 +1,6 @@
 # 🐍 10 Python with uv
 
-🏠 [README](../README.md) · ⬅️ Previous: [🐚 09 Shells](09-shells.md) · Next: [🦭 11 Containers](11-containers.md) ➡️
+🏠 [README](../README.md) · ⬅️ Previous: [🐚 09 Shells](09-shells.md) · Next: [🛠️ 11 C++ and VSCodium](11-cpp-vscodium.md) ➡️
 
 Requires a finished [02 Updates and firmware](02-update-firmware.md). The fish steps assume [09 Shells](09-shells.md), which puts `~/.local/bin` on fish's `PATH`.
 
@@ -250,7 +250,7 @@ $ sudo dnf remove uv
 - Configuration files and precedence: https://docs.astral.sh/uv/configuration/files/ ; `python-downloads`: https://docs.astral.sh/uv/reference/settings/#python-downloads ; `system-certs`: https://docs.astral.sh/uv/reference/settings/#system-certs
 - Fedora package contents: `dnf repoquery -l uv`
 
-🏠 [README](../README.md) · ⬅️ Previous: [🐚 09 Shells](09-shells.md) · Next: [🦭 11 Containers](11-containers.md) ➡️
+🏠 [README](../README.md) · ⬅️ Previous: [🐚 09 Shells](09-shells.md) · Next: [🛠️ 11 C++ and VSCodium](11-cpp-vscodium.md) ➡️
 
 ---
 

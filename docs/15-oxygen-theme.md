@@ -1,6 +1,6 @@
-# 🎨 14 Oxygen theme (optional)
+# 🎨 15 Oxygen theme (optional)
 
-🏠 [README](../README.md) · ⬅️ Previous: [🔐 13 Hardening](13-hardening.md)
+🏠 [README](../README.md) · ⬅️ Previous: [🔐 14 Hardening](14-hardening.md)
 
 Requires [02 Updates and firmware](02-update-firmware.md). You can do this chapter at any time after that.
 
@@ -173,7 +173,7 @@ $ sudo dnf remove plasma-oxygen oxygen-icon-theme oxygen-cursor-themes oxygen-so
 - Oxygen Konsole Color Scheme: https://store.kde.org/p/1220174
 - `plasma-apply-lookandfeel --help`, and the theme's own defaults in `/usr/share/plasma/look-and-feel/org.kde.oxygen/contents/defaults`
 
-🏠 [README](../README.md) · ⬅️ Previous: [🔐 13 Hardening](13-hardening.md)
+🏠 [README](../README.md) · ⬅️ Previous: [🔐 14 Hardening](14-hardening.md)
 
 ---
 

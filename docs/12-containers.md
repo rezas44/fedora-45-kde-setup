@@ -1,6 +1,6 @@
-# 🦭 11 Containers
+# 🦭 12 Containers
 
-🏠 [README](../README.md) · ⬅️ Previous: [🐍 10 Python with uv](10-python-uv.md) · Next: [💿 12 KVM](12-kvm.md) ➡️
+🏠 [README](../README.md) · ⬅️ Previous: [🛠️ 11 C++ and VSCodium](11-cpp-vscodium.md) · Next: [💿 13 KVM](13-kvm.md) ➡️
 
 Requires a finished [07 Firewall](07-firewalld.md) (the default zone is `public`) and [08 SELinux](08-selinux.md) (enforcing). Everything here runs as your normal user (rootless); `sudo` appears only for dnf and firewalld.
 
@@ -307,7 +307,7 @@ $ podman system reset
 - Toolbox: https://containertoolbx.org/
 - Encapsule: https://github.com/juhp/encapsule , https://docs.fedoraproject.org/en-US/release-notes/f45/ , https://computingforgeeks.com/encapsule-isolated-dev-containers-fedora/
 
-🏠 [README](../README.md) · ⬅️ Previous: [🐍 10 Python with uv](10-python-uv.md) · Next: [💿 12 KVM](12-kvm.md) ➡️
+🏠 [README](../README.md) · ⬅️ Previous: [🛠️ 11 C++ and VSCodium](11-cpp-vscodium.md) · Next: [💿 13 KVM](13-kvm.md) ➡️
 
 ---
 

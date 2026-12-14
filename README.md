@@ -4,7 +4,7 @@
 
 # Fedora 45 KDE Setup: Beyond Post-Install
 
-**From a fresh install to a complete daily driver: updates, codecs, ThinkPad tuning, firewall, SELinux, shells, Python, containers and virtual machines.**
+**From a fresh install to a complete daily driver: updates, codecs, ThinkPad tuning, firewall, SELinux, shells, Python, C++, containers and virtual machines.**
 
 [![Fedora 45](https://img.shields.io/badge/Fedora-45-51A2DA?style=for-the-badge&logo=fedora&logoColor=white)](https://fedoraproject.org/kde/)
 [![KDE Plasma 6.8](https://img.shields.io/badge/KDE_Plasma-6.8-1D99F3?style=for-the-badge&logo=kde&logoColor=white)](https://kde.org/plasma-desktop/)
@@ -42,7 +42,7 @@ Written and tested by [rezas44](https://github.com/rezas44) with [Claude Code](h
 
 ## ✨ About
 
-This repository is a set of Markdown chapters, read in order, that configure Fedora 45 KDE Plasma Edition after installation: package manager tuning, updates and firmware, repositories, codecs and hardware video, apps, ThinkPad specifics, firewall, SELinux, shells, Python, containers and virtualization, plus an optional desktop theme.
+This repository is a set of Markdown chapters, read in order, that configure Fedora 45 KDE Plasma Edition after installation: package manager tuning, updates and firmware, repositories, codecs and hardware video, apps, ThinkPad specifics, firewall, SELinux, shells, Python, C++ and a code editor, containers and virtualization, plus an optional desktop theme.
 
 Goals:
 
@@ -81,7 +81,7 @@ Readers from complete beginners to advanced users. Each command gets a one-sente
 ## 🚀 How to use
 
 1. 📥 **Get the files:** download the repository as a ZIP from GitHub, or run `git clone https://github.com/rezas44/fedora-45-kde-setup.git`, into `~/Projects/fedora-45-kde-setup`. Chapter 09 copies files from its `dotfiles/` folder.
-2. 📖 **Go in order:** start with a fresh (or existing) Fedora 45 KDE install and work through the chapters in order, `00` to `12`. Chapter `14` (the Oxygen theme) is optional, at any time after `02`.
+2. 📖 **Go in order:** start with a fresh (or existing) Fedora 45 KDE install and work through the chapters in order, `00` to `13`. Chapter `15` (the Oxygen theme) is optional, at any time after `02`.
 3. 🔍 **Check first:** in each step, run the "check first" line. If it shows the step is already done, skip it.
 4. ▶️ **Run, then verify:** run the command, then run the verify command.
 5. ⏪ **Undo if needed:** if something goes wrong, use the Undo section where one exists.
@@ -150,10 +150,11 @@ Levels: 🟢 beginner · 🟡 intermediate · 🔴 advanced
 | 🔒 | [08 SELinux](docs/08-selinux.md) | Survival guide | 🟡 |
 | 🐚 | [09 Shells](docs/09-shells.md) | fish (daily), bash (fallback), Starship, shared tools | 🟡 |
 | 🐍 | [10 Python with uv](docs/10-python-uv.md) | `uv` workflow, system Python left alone | 🟡 |
-| 🦭 | [11 Containers](docs/11-containers.md) | podman, podman-compose, Podman Desktop, Quadlet | 🔴 |
-| 💿 | [12 KVM](docs/12-kvm.md) | `@virtualization`, virt-manager | 🔴 |
-| 🔐 | [13 Hardening](docs/13-hardening.md) | Deferred placeholder | ⏳ |
-| 🎨 | [14 Oxygen theme](docs/14-oxygen-theme.md) | Optional: the Oxygen look for the whole desktop | 🟢 |
+| 🛠️ | [11 C++ and VSCodium](docs/11-cpp-vscodium.md) | GCC, CMake, clangd, and an editor that builds and debugs | 🟡 |
+| 🦭 | [12 Containers](docs/12-containers.md) | podman, podman-compose, Podman Desktop, Quadlet | 🔴 |
+| 💿 | [13 KVM](docs/13-kvm.md) | `@virtualization`, virt-manager | 🔴 |
+| 🔐 | [14 Hardening](docs/14-hardening.md) | Deferred placeholder | ⏳ |
+| 🎨 | [15 Oxygen theme](docs/15-oxygen-theme.md) | Optional: the Oxygen look for the whole desktop | 🟢 |
 
 Shell configuration files used by [chapter 09](docs/09-shells.md) live in [`dotfiles/`](dotfiles/).
 
@@ -169,7 +170,7 @@ Both are separate, planned projects.
 These topics are out of scope for now and have placeholder pages:
 
 - 📸 [Btrfs snapshots and rollback](docs/deferred/btrfs-snapshots.md)
-- 🔐 [Hardening](docs/13-hardening.md)
+- 🔐 [Hardening](docs/14-hardening.md)
 
 🚫 **Deliberately not used:** TLP and auto-cpufreq (Fedora's tuned-ppd is enough, see [06](docs/06-thinkpad.md)), and zsh, Oh My Zsh, Oh My Fish, Powerlevel10k and ble.sh ([09](docs/09-shells.md) uses fish + Starship).
 

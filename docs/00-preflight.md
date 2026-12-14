@@ -185,7 +185,7 @@ Healthy output: `6 0 0 0 0`. The same command on `SecureBoot-8be4df61-93ca-11d2-
 
 ### 6. Your account and shells
 
-Every chapter uses `sudo`, which works only if your user is in the `wheel` group. The installer adds the user you created when "Make this user administrator" was ticked. Shows your groups. Expect `wheel` in the list. Other chapters say so when they need another group (chapter 12 adds `libvirt`). **[🧪 tested]**
+Every chapter uses `sudo`, which works only if your user is in the `wheel` group. The installer adds the user you created when "Make this user administrator" was ticked. Shows your groups. Expect `wheel` in the list. Other chapters say so when they need another group (chapter 13 adds `libvirt`). **[🧪 tested]**
 
 ```console
 $ id -nG

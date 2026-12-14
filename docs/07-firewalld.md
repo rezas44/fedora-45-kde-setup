@@ -102,8 +102,8 @@ $ sudo firewall-cmd --reload
 
 ### 5. Notes for later chapters
 
-- **libvirt (chapter 12):** libvirt creates and manages its own `libvirt` zone for the `virbr0` bridge, so guest DHCP, DNS and NAT work whatever the default zone is. Do not touch it and do not move `virbr0` into `public`. Once libvirt runs, `firewall-cmd --get-active-zones` will list `libvirt` next to `public`; that is expected. It does not exist before libvirt is installed. **[📖 docs-verified]**
-- **Rootless Podman (chapter 11):** this applies to rootless Podman (`podman` as your user), not `sudo podman`. A published port such as `-p 8080:80` always works from `localhost`. From another device on the LAN it is blocked in `public`, because 1025+ is no longer open. To allow it, open that one port. To keep a port local-only whatever the zone, publish it as `-p 127.0.0.1:8080:80`. **[📖 docs-verified]**
+- **libvirt (chapter 13):** libvirt creates and manages its own `libvirt` zone for the `virbr0` bridge, so guest DHCP, DNS and NAT work whatever the default zone is. Do not touch it and do not move `virbr0` into `public`. Once libvirt runs, `firewall-cmd --get-active-zones` will list `libvirt` next to `public`; that is expected. It does not exist before libvirt is installed. **[📖 docs-verified]**
+- **Rootless Podman (chapter 12):** this applies to rootless Podman (`podman` as your user), not `sudo podman`. A published port such as `-p 8080:80` always works from `localhost`. From another device on the LAN it is blocked in `public`, because 1025+ is no longer open. To allow it, open that one port. To keep a port local-only whatever the zone, publish it as `-p 127.0.0.1:8080:80`. **[📖 docs-verified]**
 
 ```console
 $ sudo firewall-cmd --permanent --zone=public --add-port=8080/tcp

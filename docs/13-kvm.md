@@ -1,6 +1,6 @@
-# 💿 12 KVM
+# 💿 13 KVM
 
-🏠 [README](../README.md) · ⬅️ Previous: [🦭 11 Containers](11-containers.md) · Next: [🔐 13 Hardening](13-hardening.md) ➡️
+🏠 [README](../README.md) · ⬅️ Previous: [🦭 12 Containers](12-containers.md) · Next: [🔐 14 Hardening](14-hardening.md) ➡️
 
 Requires a finished [07 Firewall](07-firewalld.md) (the default zone is `public`). Install steps and the image-folder checks in step 6 use `sudo`; everything else runs as your normal user.
 
@@ -239,7 +239,7 @@ $ sudo chattr -C /var/lib/libvirt/images
 - Windows guests with virtio drivers: https://docs.fedoraproject.org/en-US/quick-docs/creating-windows-virtual-machines-using-virtio-drivers/
 - `dnf5 group --help`
 
-🏠 [README](../README.md) · ⬅️ Previous: [🦭 11 Containers](11-containers.md) · Next: [🔐 13 Hardening](13-hardening.md) ➡️
+🏠 [README](../README.md) · ⬅️ Previous: [🦭 12 Containers](12-containers.md) · Next: [🔐 14 Hardening](14-hardening.md) ➡️
 
 ---
 

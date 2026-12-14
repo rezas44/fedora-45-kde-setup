@@ -204,7 +204,7 @@ Hidden denials: some are silenced by `dontaudit` rules. If a denial is expected 
 
 ### 4. Containers: `:Z` and `:z`
 
-Podman bind mounts (`-v host:container`) are blocked by default, because the host folder has a normal label and the container is confined. Add `:Z` to relabel the folder for that one container, or `:z` to share it between several. Chapter 11 covers Podman; this is the short version. **[📖 docs-verified]**
+Podman bind mounts (`-v host:container`) are blocked by default, because the host folder has a normal label and the container is confined. Add `:Z` to relabel the folder for that one container, or `:z` to share it between several. Chapter 12 covers Podman; this is the short version. **[📖 docs-verified]**
 
 ```console
 $ mkdir -p ~/data
