@@ -42,7 +42,7 @@ Written and tested by [rezas44](https://github.com/rezas44) with [Claude Code](h
 
 ## ✨ About
 
-This repository is a set of Markdown chapters, read in order, that configure Fedora 45 KDE Plasma Edition after installation: package manager tuning, updates and firmware, repositories, codecs and hardware video, apps, ThinkPad specifics, firewall, SELinux, shells, Python, containers and virtualization.
+This repository is a set of Markdown chapters, read in order, that configure Fedora 45 KDE Plasma Edition after installation: package manager tuning, updates and firmware, repositories, codecs and hardware video, apps, ThinkPad specifics, firewall, SELinux, shells, Python, containers and virtualization, plus an optional desktop theme.
 
 Goals:
 
@@ -81,7 +81,7 @@ Readers from complete beginners to advanced users. Each command gets a one-sente
 ## 🚀 How to use
 
 1. 📥 **Get the files:** download the repository as a ZIP from GitHub, or run `git clone https://github.com/rezas44/fedora-45-kde-setup.git`, into `~/Projects/fedora-45-kde-setup`. Chapter 09 copies files from its `dotfiles/` folder.
-2. 📖 **Go in order:** start with a fresh (or existing) Fedora 45 KDE install and work through the chapters in order, `00` to `12`.
+2. 📖 **Go in order:** start with a fresh (or existing) Fedora 45 KDE install and work through the chapters in order, `00` to `12`. Chapter `14` (the Oxygen theme) is optional, at any time after `02`.
 3. 🔍 **Check first:** in each step, run the "check first" line. If it shows the step is already done, skip it.
 4. ▶️ **Run, then verify:** run the command, then run the verify command.
 5. ⏪ **Undo if needed:** if something goes wrong, use the Undo section where one exists.
@@ -153,6 +153,7 @@ Levels: 🟢 beginner · 🟡 intermediate · 🔴 advanced
 | 🦭 | [11 Containers](docs/11-containers.md) | podman, podman-compose, Podman Desktop, Quadlet | 🔴 |
 | 💿 | [12 KVM](docs/12-kvm.md) | `@virtualization`, virt-manager | 🔴 |
 | 🔐 | [13 Hardening](docs/13-hardening.md) | Deferred placeholder | ⏳ |
+| 🎨 | [14 Oxygen theme](docs/14-oxygen-theme.md) | Optional: the Oxygen look for the whole desktop | 🟢 |
 
 Shell configuration files used by [chapter 09](docs/09-shells.md) live in [`dotfiles/`](dotfiles/).
 
