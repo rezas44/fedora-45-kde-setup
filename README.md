@@ -10,8 +10,8 @@
 [![KDE Plasma 6.8](https://img.shields.io/badge/KDE_Plasma-6.8-1D99F3?style=for-the-badge&logo=kde&logoColor=white)](https://kde.org/plasma-desktop/)
 [![ThinkPad X1 Carbon Gen 8](https://img.shields.io/badge/ThinkPad-X1_Carbon_Gen_8-E2231A?style=for-the-badge&logo=lenovo&logoColor=white)](#-hardware)
 
-[![Btrfs + LUKS2](https://img.shields.io/badge/disk-Btrfs_%2B_LUKS2-6f42c1?style=flat-square)](docs/00-preflight.md)
-[![Secure Boot](https://img.shields.io/badge/Secure_Boot-on-2ea44f?style=flat-square)](docs/00-preflight.md)
+[![Disk encryption: optional](https://img.shields.io/badge/disk_encryption-optional-6f42c1?style=flat-square)](docs/00-preflight.md)
+[![Secure Boot: optional](https://img.shields.io/badge/Secure_Boot-optional-2ea44f?style=flat-square)](docs/00-preflight.md)
 [![Shells](https://img.shields.io/badge/shells-bash_%2B_fish-4EAA25?style=flat-square&logo=gnubash&logoColor=white)](docs/09-shells.md)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-yellow?style=flat-square)](LICENSE)
 [![Docs: CC BY-SA 4.0](https://img.shields.io/badge/docs-CC_BY--SA_4.0-lightgrey?style=flat-square)](docs/LICENSE)
@@ -64,12 +64,15 @@ The guide is written and tested on this machine. Other hardware will work for mo
 | 🎨 | Graphics | Intel UHD Graphics |
 | 🧮 | RAM | 16 GB |
 | 💾 | Storage | 512 GB SSD |
-| 🔐 | Disk layout | Fedora default: Btrfs on LUKS2 encryption |
-| 🛡️ | Secure Boot | Enabled |
+| 🔐 | Disk layout | Fedora default Btrfs, with LUKS2 encryption (optional) |
+| 🛡️ | Secure Boot | On (optional) |
 | 🐧 | OS | Fedora 45 KDE Plasma Edition |
 
 > [!NOTE]
 > **Last verified:** 2026-12-11 on Fedora 45, kernel 7.3.8, KDE Plasma 6.8.4.
+
+> [!TIP]
+> **Disk encryption and Secure Boot are your choice.** The guide works with both, either or neither. [Chapter 00](docs/00-preflight.md) compares them. Decide on encryption before you install Fedora, because it's hard to add later.
 
 ## 👥 Who this is for
 
@@ -136,7 +139,7 @@ Levels: 🟢 beginner · 🟡 intermediate · 🔴 advanced
 
 | | Chapter | Topic | Level |
 | :---: | --- | --- | :---: |
-| 🛫 | [00 Preflight](docs/00-preflight.md) | Secure Boot check (`mokutil`), system info | 🟢 |
+| 🛫 | [00 Preflight](docs/00-preflight.md) | System info, optional disk encryption and Secure Boot | 🟢 |
 | ⚡ | [01 dnf configuration](docs/01-dnf-config.md) | dnf5 tuning before the first update | 🟢 |
 | 🔄 | [02 Updates and firmware](docs/02-update-firmware.md) | Full upgrade, `fwupd`, reboot | 🟢 |
 | 📦 | [03 Repositories](docs/03-repositories.md) | RPM Fusion free/nonfree, Flathub, openh264 | 🟢 |

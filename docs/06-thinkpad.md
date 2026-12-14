@@ -56,7 +56,7 @@ $ fprintd-verify
 ```
 
 > [!NOTE]
-> A fingerprint does not unlock the LUKS disk at boot. The first login after boot, and KWallet, still need your password.
+> The first login after boot, and KWallet, still need your password. If your disk is encrypted, a fingerprint doesn't unlock it at boot either.
 
 <details>
 <summary>sudo and unlock prompts do not offer the fingerprint</summary>

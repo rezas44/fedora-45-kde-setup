@@ -5,7 +5,7 @@
 > [!NOTE]
 > **Planned: not written yet.**
 
-**Why it is deferred:** Hardening depends on a finished, working system. It is easier to get right after the core setup (chapters 00-12) is complete and tested, and it needs its own careful review so that it does not break Secure Boot, KDE Connect or virtualization.
+**Why it is deferred:** Hardening depends on a finished, working system. It is easier to get right after the core setup (chapters 00-12) is complete and tested, and it needs its own careful review so that it does not break Secure Boot (if you use it), KDE Connect or virtualization.
 
 **Scope:** Extra system hardening beyond the defaults and the firewall and SELinux chapters, such as service and kernel parameter review.
 

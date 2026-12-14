@@ -27,9 +27,9 @@
       <rect x="64" y="234" width="236" height="36" rx="18" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.3"/>
       <text x="182" y="257">ThinkPad X1 Carbon Gen 8</text>
       <rect x="312" y="234" width="146" height="36" rx="18" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.3"/>
-      <text x="385" y="257">Btrfs + LUKS2</text>
+      <text x="385" y="257">KDE Plasma 6.8</text>
       <rect x="470" y="234" width="130" height="36" rx="18" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.3"/>
-      <text x="535" y="257">Secure Boot</text>
+      <text x="535" y="257">Dotfiles</text>
       <rect x="612" y="234" width="126" height="36" rx="18" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.3"/>
       <text x="675" y="257">bash + fish</text>
     </g>
@@ -43,8 +43,8 @@
     <circle cx="62" cy="17" r="6" fill="#28c840"/>
     <g font-family="'JetBrains Mono', 'Fira Code', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="16">
       <text x="22" y="70" fill="#7ee787">$</text><text x="42" y="70"><tspan fill="#e6edf3">sudo dnf upgrade --refresh</tspan></text>
-      <text x="22" y="100" fill="#7ee787">$</text><text x="42" y="100"><tspan fill="#e6edf3">mokutil --sb-state</tspan></text>
-      <text x="22" y="126" fill="#8b949e">SecureBoot enabled</text>
+      <text x="22" y="100" fill="#7ee787">$</text><text x="42" y="100"><tspan fill="#e6edf3">fwupdmgr update</tspan></text>
+      <text x="22" y="126" fill="#8b949e">Firmware up to date</text>
       <text x="22" y="156" fill="#7ee787">$</text><text x="42" y="156"><tspan fill="#e6edf3">fish</tspan></text>
       <text x="22" y="186" fill="#79c0ff">❯</text><text x="42" y="186"><tspan fill="#e6edf3">ready to go</tspan><tspan fill="#79c0ff">▍</tspan></text>
     </g>

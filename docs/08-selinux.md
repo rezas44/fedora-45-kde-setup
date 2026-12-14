@@ -220,7 +220,7 @@ The folder must exist first, or the mount fails. The last command should show `c
 <details>
 <summary>Full relabel (rarely needed)</summary>
 
-You need this after SELinux was disabled for a while, or after labels were damaged on a large scale. It is not part of normal use, and it is not destructive. On an encrypted Btrfs laptop the next boot can take several minutes. **[📖 docs-verified]**
+You need this after SELinux was disabled for a while, or after labels were damaged on a large scale. It is not part of normal use, and it is not destructive. The next boot can take several minutes. **[📖 docs-verified]**
 
 Schedules a full relabel for the next boot, then reboot. Run one of these, not both (`-F` also resets customizable labels). **[📖 docs-verified]**
 

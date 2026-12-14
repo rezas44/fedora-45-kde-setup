@@ -186,7 +186,7 @@ $ curl -I localhost:8080
 > [!NOTE]
 > Do not run `systemctl --user enable web.service`: it fails with "unit is transient or generated". The generator already applies the `[Install]` section, so `WantedBy=default.target` makes the service start when you log in.
 
-**Start at boot without logging in.** By default user services run only while you are logged in. Linger keeps your user manager running from boot. The trade-off: your containers run and use memory even when nobody is logged in, and a LUKS laptop still waits for the disk passphrase first. Check, then enable. **[📖 docs-verified]**
+**Start at boot without logging in.** By default user services run only while you are logged in. Linger keeps your user manager running from boot. The trade-off: your containers run and use memory even when nobody is logged in, and if your disk is encrypted, the laptop still waits for the passphrase first. Check, then enable. **[📖 docs-verified]**
 
 ```console
 $ loginctl show-user $USER -p Linger

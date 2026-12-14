@@ -90,11 +90,12 @@ Installs the offered updates, asks for confirmation and reboots to apply them if
 $ fwupdmgr update
 ```
 
-Accept the "UEFI dbx" and "KEK CA" entries too; they are Secure Boot key database updates. Do not use `--force` and do not enable the `lvfs-testing` remote.
+Accept the "UEFI dbx" and "KEK CA" entries too; they are Secure Boot key database updates, and safe to install even if you keep Secure Boot off. Do not use `--force` and do not enable the `lvfs-testing` remote.
 
-**Secure Boot and LUKS:** UEFI capsule updates work with Secure Boot on. Fedora ships a signed fwupd EFI binary (`fwupdx64.efi`), and fwupd loads it through shim when Secure Boot is enabled, per the fwupd uefi-capsule README. **[📖 docs-verified]** The capsule is staged on the EFI system partition (`/boot/efi`), which is not encrypted, so the LUKS-encrypted root is not involved. That last point is inference (the README does not mention LUKS), but it matches this machine's layout.
+**With Secure Boot or disk encryption:** skip this part if you use neither. UEFI capsule updates work with Secure Boot on or off. Fedora ships a signed fwupd EFI binary (`fwupdx64.efi`), and fwupd loads it through shim when Secure Boot is enabled, per the fwupd uefi-capsule README. **[📖 docs-verified]** The capsule is staged on the EFI system partition (`/boot/efi`), which is not encrypted, so an encrypted root is not involved. That last point is inference (the README does not mention LUKS), but it matches this machine's layout.
 
-- **Passphrase-only LUKS** (Fedora's default, as on this machine): nothing special is needed.
+- **No encryption:** nothing special is needed.
+- **LUKS with a passphrase** (what Fedora's installer sets up, as on this machine): nothing special is needed.
 - **LUKS bound to the TPM** (`systemd-cryptenroll --tpm2`): firmware and Secure Boot key (dbx/KEK) updates can change the TPM's PCR measurements, so automatic unlock may fail once. Keep your passphrase or recovery key handy. This is inference from how TPM sealing works, not from the fwupd docs.
 
 <details>

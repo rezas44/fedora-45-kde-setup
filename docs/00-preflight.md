@@ -8,12 +8,21 @@ A read-only checkpoint. You confirm the release, hardware, disk layers and Secur
 
 ## 💡 Why
 
-Later chapters assume Fedora 45 KDE, Btrfs on LUKS2 and Secure Boot actually enforcing. One easy-to-miss firmware state, Setup Mode, silently turns Secure Boot off while the BIOS still says "Enabled". Finding that now is cheaper than debugging it during the driver chapters.
+Later chapters assume Fedora 45 KDE on Btrfs, Fedora's default. **Disk encryption and Secure Boot are optional:** every chapter works with or without them, and says so where it makes a difference.
+
+| Optional feature | With it | Without it | Can you change it later? |
+| --- | --- | --- | --- |
+| 🔐 **Disk encryption (LUKS2)** | Someone who steals the laptop can't read your files. You type a passphrase at every start | Faster start, but anyone who has the laptop can read the disk | Not easily. Choose it in the Fedora installer. Adding it later usually means backing up and reinstalling |
+| 🛡️ **Secure Boot** | The laptop only starts signed boot software and kernels. Fedora supports it with no extra work | Unsigned kernel modules load without extra steps | Yes, in the BIOS at any time |
+
+For a laptop that leaves the house, encryption is worth it. The author uses both.
+
+If you want Secure Boot, check it here even if the BIOS says "Enabled". An easy-to-miss firmware state, Setup Mode, silently turns it off.
 
 ## 🔧 Steps
 
 > [!NOTE]
-> Output below is from the author's machine. Your device names differ. The `luks-<uuid>` name is unique per install, so do not copy ours.
+> Output below is from the author's machine, which uses encryption and Secure Boot. Your device names differ. The `luks-<uuid>` name is unique per install, so do not copy ours.
 
 ### 1. Release
 
@@ -55,13 +64,13 @@ Expect a `Mem:` total of about `15Gi` on a 16 GB machine (some memory is reserve
 
 ### 4. Disk layers
 
-Lists disks with filesystem types so you can see the encryption and Btrfs layers. **[🧪 tested]**
+Lists disks with filesystem types so you can see Btrfs, and encryption if you chose it. **[🧪 tested]**
 
 ```console
 $ lsblk -f
 ```
 
-Healthy shape (trimmed):
+**With encryption** (trimmed):
 
 ```text
 sda
@@ -72,7 +81,19 @@ sda
 zram0   swap
 ```
 
-`crypto_LUKS` with version `2` is the LUKS2 container, and `btrfs` sits on top of it. An unencrypted ext4 `/boot` and a vfat `/boot/efi` are normal for Fedora, not errors.
+`crypto_LUKS` with version `2` is the LUKS2 container, and `btrfs` sits on top of it.
+
+**Without encryption,** the `crypto_LUKS` line is missing and `btrfs` sits directly on the partition:
+
+```text
+sda
+├─sda1  vfat   FAT32  /boot/efi
+├─sda2  ext4   1.0    /boot
+└─sda3  btrfs  fedora  /home  /
+zram0   swap
+```
+
+Both are fine. An unencrypted ext4 `/boot` and a vfat `/boot/efi` are normal for Fedora, not errors.
 
 Shows the root filesystem type and mount options. **[🧪 tested]**
 
@@ -87,7 +108,7 @@ Expect it to start with `btrfs` and include `compress=zstd:1` and `subvol=/root`
 
 Both commands only read. Use your own device from `lsblk` (here `sda3`; NVMe machines use something like `nvme0n1p3`).
 
-Prints the LUKS header; look for `Version: 2`. **[📖 docs-verified]**
+Only with encryption: prints the LUKS header; look for `Version: 2`. **[📖 docs-verified]**
 
 ```console
 $ sudo cryptsetup luksDump /dev/sda3 | head -20
@@ -103,7 +124,7 @@ Do not run `btrfs check`, `btrfs balance` or anything that writes to the LUKS he
 
 </details>
 
-### 5. Secure Boot
+### 5. Secure Boot (optional)
 
 Says whether Secure Boot is enforcing signature checks right now. **[🧪 tested]**
 
@@ -111,11 +132,19 @@ Says whether Secure Boot is enforcing signature checks right now. **[🧪 tested
 $ mokutil --sb-state
 ```
 
-Good output:
+With Secure Boot on:
 
 ```text
 SecureBoot enabled
 ```
+
+With Secure Boot off:
+
+```text
+SecureBoot disabled
+```
+
+If you turned it off on purpose, that's fine: skip to step 6. The rest of this step is for readers who want it on.
 
 Setup Mode output (the trap), as reported for mokutil 0.7.x on a ThinkPad:
 
@@ -127,7 +156,7 @@ Platform is in Setup Mode
 > [!WARNING]
 > In Setup Mode the BIOS can still show "Secure Boot: Enabled" while Linux is not enforcing anything. Trust `mokutil`. Wording varies by mokutil version, so match on "enabled" and the absence of "Setup Mode".
 
-**Fix, only if you see Setup Mode:**
+**Fix, only if you want Secure Boot and see Setup Mode:**
 
 1. Reboot into the BIOS setup (on most ThinkPads: press `Enter`, then `F1` at the Lenovo logo).
 2. Open the Security > Secure Boot page.
@@ -150,7 +179,7 @@ Reads the firmware's Setup Mode variable without root. The first four numbers ar
 $ od -An -t u1 /sys/firmware/efi/efivars/SetupMode-8be4df61-93ca-11d2-aa0d-00e098032b8c
 ```
 
-Healthy output: `6 0 0 0 0`. The same command on `SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c` ends in `1` when enforcing.
+Healthy output: `6 0 0 0 0`. The same command on `SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c` ends in `1` when Secure Boot is on, and `0` when it's off.
 
 </details>
 
@@ -186,9 +215,9 @@ $ cat /etc/shells
 Everything above is the verification. You are ready for chapter 01 when:
 
 - `VERSION_ID=45` and the KDE Plasma edition name appear.
-- `lsblk -f` shows `crypto_LUKS` (version 2) with `btrfs` on top.
+- `lsblk -f` shows `btrfs`. If you chose encryption, it sits on top of `crypto_LUKS` (version 2).
 - `findmnt /` shows `btrfs` with `subvol=/root`.
-- `mokutil --sb-state` prints `SecureBoot enabled` and no "Setup Mode" line.
+- `mokutil --sb-state` matches your choice. If you want Secure Boot, it prints `SecureBoot enabled` and no "Setup Mode" line.
 - `id -nG` lists `wheel`.
 
 ## ⏪ Undo
